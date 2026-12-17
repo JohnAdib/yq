@@ -14,6 +14,7 @@ var outputFormat = ""
 var inputFormat = ""
 
 var exitStatus = false
+var suppressOutput = false
 var indent = 2
 var noDocSeparators = false
 var nullInput = false

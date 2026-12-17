@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"errors"
+	"io"
 
 	"github.com/mikefarah/yq/v4/pkg/yqlib"
 	"github.com/spf13/cobra"
@@ -58,6 +59,9 @@ func evaluateAll(cmd *cobra.Command, args []string) (cmdError error) {
 	}
 
 	out := cmd.OutOrStdout()
+	if suppressOutput {
+		out = io.Discard
+	}
 
 	if writeInplace {
 		// only use colours if its forced

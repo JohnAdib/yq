@@ -3,6 +3,7 @@ package cmd
 import (
 	"errors"
 	"fmt"
+	"io"
 
 	"github.com/mikefarah/yq/v4/pkg/yqlib"
 	"github.com/spf13/cobra"
@@ -65,6 +66,9 @@ func evaluateSequence(cmd *cobra.Command, args []string) (cmdError error) {
 	// 2+ args, [0] = expression, file the rest
 
 	out := cmd.OutOrStdout()
+	if suppressOutput {
+		out = io.Discard
+	}
 
 	var err error
 
